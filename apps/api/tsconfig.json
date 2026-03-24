@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
+    "outDir": "./dist",
+    "rootDir": "./",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "sourceMap": true,
+    "ignoreDeprecations": "5.0",
+    "typeRoots": ["./node_modules/@types", "./src/types"],
+    "paths": {
+      "@iter/shared": ["../../packages/shared/index.ts"]
+    }
+  },
+  "include": ["src/**/*", "src/types/**/*.d.ts", "prisma/**/*", "scripts/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
