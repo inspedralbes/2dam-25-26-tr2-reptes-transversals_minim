@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light Mode (Premium Minimalist) */
+  --bg-page: #f7f8f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f4f6;
+  
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+  --text-inverse: #ffffff;
+  
+  --border-subtle: #e5e7eb;
+
+  /* Brand Colors (Refined) */
+  --consorci-dark-blue: #00426b;
+  --consorci-light-blue: #4197cb;
+  --consorci-light-gray: #cfd2d3;
+  --consorci-pink-red: #f26178;
+  --consorci-beige: #e0c5ac;
+  --consorci-yellow: #f9c311;
+}
+
+.dark {
+  /* Dark Mode (ChatGPT Style - Neutral Black) */
+  --bg-page: #171717;
+  --bg-surface: #212121;
+  --bg-subtle: #2f2f2f;
+  
+  --text-primary: #ececec;
+  --text-secondary: #b4b4b4;
+  --text-muted: #676767;
+  --text-inverse: #ffffff;
+  
+  --border-subtle: #424242;
+}
+
+
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Inter', 'Helvetica', 'Arial', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  text-transform: none; /* Removed uppercase for a more professional/Apple feel */
+}
+
+/* Institutional Design System */
+/* Institutional Redesign - Minimalist Sharp */
+* {
+  border-radius: 0 !important;
+  box-shadow: none !important; /* Remove all shadows per user request */
+}
+
+.btn-primary {
+  @apply bg-consorci-darkBlue hover:bg-consorci-actionBlue text-white font-medium py-4 px-10 transition-all active:scale-[0.98];
+}
+
+.btn-secondary {
+  @apply bg-background-surface border border-consorci-darkBlue hover:bg-background-subtle text-consorci-darkBlue font-medium py-4 px-10 transition-all active:scale-[0.98];
+}
+
+.card-institutional {
+  @apply bg-background-surface border border-border-subtle p-8 transition-colors hover:border-consorci-lightBlue;
+}
+
+.header-label {
+  @apply text-[11px] font-medium text-text-primary mb-8 flex items-center gap-4;
+}
+
+.header-label::before {
+  content: '';
+  @apply w-12 h-1 bg-consorci-actionBlue;
+}
+
+/* Sidebar Specifics */
+.sidebar-card-dark {
+  @apply bg-background-surface p-10 text-text-primary border-b border-border-subtle;
+}
+
+.sidebar-card-light {
+  @apply bg-background-surface border border-border-subtle p-10;
+}
+
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .container-responsive {
+    @apply px-4 sm:px-6 md:px-12 lg:px-16 xl:px-24;
+  }
+}
+
+/* Calendar Event Redesign (Apple Calendar Style) */
+.calendar-event-card {
+  @apply border-l-[3px] h-full flex items-center px-2 py-0.5 overflow-hidden transition-all shadow-sm;
+  border-radius: 4px !important; /* Override global 0px */
+}
+
+.event-milestone {
+  background-color: rgba(0, 66, 107, 0.12) !important;
+  border-left-color: #00426b !important;
+  color: #00426b !important;
+}
+
+.event-deadline {
+  background-color: rgba(225, 0, 81, 0.12) !important;
+  border-left-color: #e10051 !important;
+  color: #e10051 !important;
+}
+
+.event-assignment {
+  background-color: rgba(65, 151, 203, 0.12) !important;
+  border-left-color: #4197cb !important;
+  color: #4197cb !important;
+}
+
+.event-session {
+  background-color: rgba(234, 179, 8, 0.12) !important;
+  border-left-color: #eab308 !important;
+  color: #856404 !important; /* Darker yellow for readability */
+}
+
+/* Phase Specific Styles */
+.event-phase-inscription {
+  background-color: rgba(0, 66, 107, 0.12) !important;
+  border-left-color: #00426b !important;
+  color: #00426b !important;
+}
+
+.event-phase-planning {
+  background-color: rgba(7, 117, 171, 0.12) !important;
+  border-left-color: #0775ab !important;
+  color: #0775ab !important;
+}
+
+.event-phase-execution {
+  background-color: rgba(242, 97, 120, 0.12) !important;
+  border-left-color: #f26178 !important;
+  color: #f26178 !important;
+}
+
+.event-phase-evaluation {
+  background-color: rgba(224, 197, 172, 0.12) !important;
+  border-left-color: #e0c5ac !important;
+  color: #6d4c41 !important; /* Darker brown for readability */
+}
+
+.calendar-event-title {
+  @apply text-[10px] font-semibold truncate leading-none;
+  text-transform: none !important;
+}

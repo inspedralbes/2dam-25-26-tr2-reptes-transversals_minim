@@ -1,0 +1,12 @@
+{
+  "name": "@iter/shared",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  }
+}
